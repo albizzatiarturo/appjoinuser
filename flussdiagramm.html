@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JoinUs - User Journey Flussdiagramm</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 3px solid #f97316;
+        }
+
+        .header h1 {
+            color: #1f2937;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 1.2em;
+            background: linear-gradient(135deg, #f97316, #ea580c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header p {
+            color: #6b7280;
+            font-size: 1.2em;
+        }
+
+        .diagram-container {
+            background: #f9fafb;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            overflow-x: auto;
+        }
+
+        .mermaid {
+            display: flex;
+            justify-content: center;
+        }
+
+        .legend {
+            background: #fff7ed;
+            border: 2px solid #fed7aa;
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 30px;
+        }
+
+        .legend h3 {
+            color: #f97316;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .legend-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: start;
+            gap: 10px;
+            padding: 10px;
+            background: white;
+            border-radius: 8px;
+        }
+
+        .legend-icon {
+            font-size: 1.5em;
+            flex-shrink: 0;
+        }
+
+        .legend-text {
+            flex: 1;
+        }
+
+        .legend-text strong {
+            display: block;
+            color: #1f2937;
+            margin-bottom: 3px;
+        }
+
+        .legend-text span {
+            color: #6b7280;
+            font-size: 0.9em;
+        }
+
+        .info-box {
+            background: #dbeafe;
+            border: 2px solid #93c5fd;
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 30px;
+        }
+
+        .info-box h3 {
+            color: #1e40af;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .info-box ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .info-box li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            color: #1f2937;
+            line-height: 1.6;
+        }
+
+        .info-box li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #10b981;
+            font-weight: bold;
+        }
+
+        .steps-overview {
+            background: #f0fdf4;
+            border: 2px solid #86efac;
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 30px;
+        }
+
+        .steps-overview h3 {
+            color: #15803d;
+            margin-bottom: 20px;
+            font-size: 1.3em;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .step-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s;
+        }
+
+        .step-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .step-number {
+            display: inline-block;
+            width: 35px;
+            height: 35px;
+            background: linear-gradient(135deg, #f97316, #ea580c);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 35px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .step-title {
+            font-weight: bold;
+            color: #1f2937;
+            margin-bottom: 5px;
+        }
+
+        .step-desc {
+            font-size: 0.9em;
+            color: #6b7280;
+            line-height: 1.4;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            .header h1 {
+                font-size: 1.8em;
+            }
+            .steps-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>
+                <span class="logo">🚗 JoinUs</span>
+                <span>User Journey</span>
+            </h1>
+            <p>Vom Start bis zur erfolgreichen Buchung</p>
+        </div>
+
+        <div class="steps-overview">
+            <h3>📊 Übersicht: 12 Schritte zur erfolgreichen Fahrtbuchung</h3>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <div class="step-title">App öffnen</div>
+                    <div class="step-desc">Starte die JoinUs-App auf deinem Gerät</div>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <div class="step-title">Startseite</div>
+                    <div class="step-desc">Direkt zur Hauptansicht (keine Anmeldung in Testphase)</div>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <div class="step-title">Fahrt suchen</div>
+                    <div class="step-desc">Gib Start- und Zielort, Datum und Anzahl Personen ein</div>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <div class="step-title">Ergebnisse filtern</div>
+                    <div class="step-desc">Optional: Filter für Präferenzen, Preis, Uhrzeit anwenden</div>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">5</div>
+                    <div class="step-title">Fahrt auswählen</div>
+                    <div class="step-desc">Wähle eine passende Fahrt aus der Liste</div>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">6</div>
+                    <div class="step-title">Details prüfen</div>
+                    <div class="step-desc">Fahrer-Profil, Fahrzeug, Bewertungen, Route ansehen</div>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">7</div>
+                    <div class="step-title">Plätze wählen</div>
+                    <div class="step-desc">Anzahl der zu buchenden Plätze bestimmen</div>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">8</div>
+                    <div class="step-title">Zahlungsmethode</div>
+                    <div class="step-desc">TWINT, Kreditkarte, PayPal oder PostFinance wählen</div>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">9</div>
+                    <div class="step-title">Buchung bestätigen</div>
+                    <div class="step-desc">AGBs akzeptieren und Buchung abschließen</div>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">10</div>
+                    <div class="step-title">Zahlung durchführen</div>
+                    <div class="step-desc">Bezahle sicher über die gewählte Methode</div>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">11</div>
+                    <div class="step-title">Bestätigung erhalten</div>
+                    <div class="step-desc">Buchungsbestätigung per E-Mail und in der App</div>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">12</div>
+                    <div class="step-title">Kontakt aufnehmen</div>
+                    <div class="step-desc">Chat mit Fahrer für Details und Treffpunkt</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="diagram-container">
+            <div class="mermaid">
+graph TB
+    Start([🚀 App öffnen]) --> Check{Testphase aktiv?}
+    Check -->|Ja| Home[🏠 Startseite/<br/>Hauptansicht]
+    Check -->|Nein| Register[📝 Registrierung/<br/>Anmeldung]
+    Register --> Profile[👤 Profil erstellen]
+    Profile --> Home
+    
+    Home --> HomeChoice{Was möchtest<br/>du tun?}
+    HomeChoice -->|Mitfahren| Search[🔍 Fahrt suchen]
+    HomeChoice -->|Fahrt anbieten| Offer[➕ Fahrt anbieten]
+    HomeChoice -->|Voice Command| Voice[🎤 Sprachsteuerung]
+    HomeChoice -->|Paket versenden| Package[📦 Paket-Service]
+    
+    Voice --> VoiceInput[Spreche Befehl]
+    VoiceInput --> Search
+    
+    Package --> PackageForm[Paketdetails eingeben]
+    PackageForm --> PackageMatch[Passende Fahrer finden]
+    PackageMatch --> Results
+    
+    Search --> SearchForm[📍 Start- und Zielort<br/>📅 Datum & Uhrzeit<br/>👥 Anzahl Personen]
+    SearchForm --> Filters{Filter verwenden?}
+    
+    Filters -->|Ja| FilterOptions[⚙️ Filter auswählen:<br/>- Preis<br/>- Uhrzeit<br/>- Fahrzeugtyp<br/>- Präferenzen<br/>- Women-Only<br/>- Kinderfreundlich<br/>- Event-Fahrten]
+    Filters -->|Nein| Results
+    FilterOptions --> Results
+    
+    Results[📋 Suchergebnisse<br/>anzeigen]
+    Results --> CheckResults{Fahrten<br/>gefunden?}
+    
+    CheckResults -->|Nein| NoResults[❌ Keine Fahrten<br/>verfügbar]
+    NoResults --> Notify[🔔 Benachrichtigung<br/>einrichten?]
+    Notify -->|Ja| SetAlert[Alert für Route<br/>erstellen]
+    Notify -->|Nein| Home
+    SetAlert --> Home
+    
+    CheckResults -->|Ja| SelectRide[🚗 Fahrt auswählen]
+    SelectRide --> Details[📊 Details anzeigen:<br/>✓ Fahrer-Profil & Bewertungen<br/>✓ Fahrzeug-Info<br/>✓ Route & Distanz<br/>✓ Preis-Kalkulation<br/>✓ Verfügbare Plätze<br/>✓ Special Badges]
+    
+    Details --> CheckDriver{Fahrer<br/>verifiziert?}
+    CheckDriver -->|Ja| VerifiedBadge[✅ Verifiziert-Badge]
+    CheckDriver -->|Nein| UnverifiedNote[⚠️ Nicht verifiziert]
+    VerifiedBadge --> ReviewCheck
+    UnverifiedNote --> ReviewCheck
+    
+    ReviewCheck{Bewertungen<br/>prüfen?}
+    ReviewCheck -->|Ja| ViewReviews[⭐ Bewertungen<br/>ansehen]
+    ReviewCheck -->|Nein| Decision
+    ViewReviews --> Decision
+    
+    Decision{Fahrt<br/>buchen?}
+    Decision -->|Nein| Results
+    Decision -->|Ja| SelectSeats[🪑 Anzahl Plätze<br/>auswählen]
+    
+    SelectSeats --> PriceCalc[💰 Gesamtpreis<br/>berechnen]
+    PriceCalc --> ShowPrice[Anzeige:<br/>Fahrtkosten + 15% Gebühr<br/>= Gesamtpreis]
+    ShowPrice --> ConfirmBooking[✓ Buchung bestätigen]
+    
+    ConfirmBooking --> PaymentMethod[💳 Zahlungsmethode<br/>wählen]
+    PaymentMethod --> PayOptions{Welche Methode?}
+    
+    PayOptions -->|TWINT| Twint[📱 TWINT]
+    PayOptions -->|Kreditkarte| Card[💳 Kreditkarte]
+    PayOptions -->|PayPal| PayPal[🅿️ PayPal]
+    PayOptions -->|PostFinance| Post[🏦 PostFinance]
+    
+    Twint --> ProcessPayment
+    Card --> ProcessPayment
+    PayPal --> ProcessPayment
+    Post --> ProcessPayment
+    
+    ProcessPayment[⚡ Zahlung<br/>verarbeiten]
+    ProcessPayment --> PaymentSuccess{Zahlung<br/>erfolgreich?}
+    
+    PaymentSuccess -->|Nein| PaymentFailed[❌ Zahlung<br/>fehlgeschlagen]
+    PaymentFailed --> Retry{Erneut<br/>versuchen?}
+    Retry -->|Ja| PaymentMethod
+    Retry -->|Nein| Home
+    
+    PaymentSuccess -->|Ja| Confirmation[✅ Buchung bestätigt!]
+    Confirmation --> SendConfirm[📧 Bestätigungs-E-Mail<br/>📱 Push-Benachrichtigung]
+    SendConfirm --> ChatUnlock[💬 Chat mit Fahrer<br/>freischalten]
+    
+    ChatUnlock --> RidePrep[🎯 Vor der Fahrt:<br/>- Chat mit Fahrer<br/>- Treffpunkt klären<br/>- Telefonnummer austauschen<br/>- Live-Tracking aktivieren]
+    
+    RidePrep --> RideDay[📅 Am Fahrt-Tag]
+    RideDay --> DelayCheck{Verspätungs-Alarm?}
+    
+    DelayCheck -->|Ja| DelayAlert[⚠️ Stau-Warnung<br/>Alternative Route<br/>Mitfahrer informieren]
+    DelayCheck -->|Nein| CheckIn
+    DelayAlert --> CheckIn
+    
+    CheckIn[✓ Check-In<br/>Fahrt beginnen]
+    CheckIn --> LiveTrack[📍 Live-Tracking<br/>aktiv]
+    LiveTrack --> RideProgress[🚗 Fahrt läuft]
+    
+    RideProgress --> Emergency{Notfall?}
+    Emergency -->|Ja| SOS[🆘 SOS-Button<br/>Notfall melden]
+    Emergency -->|Nein| ArriveCheck
+    SOS --> Emergency
+    
+    ArriveCheck{Angekommen?}
+    ArriveCheck -->|Nein| RideProgress
+    ArriveCheck -->|Ja| CheckOut[✓ Check-Out<br/>Fahrt beenden]
+    
+    CheckOut --> Rate[⭐ Bewertung<br/>abgeben]
+    Rate --> Tip{Trinkgeld<br/>geben?}
+    
+    Tip -->|Ja| SendTip[💝 Trinkgeld<br/>senden]
+    Tip -->|Nein| Complete
+    SendTip --> Complete
+    
+    Complete[🎉 Fahrt<br/>abgeschlossen!]
+    Complete --> NextRide{Neue Fahrt?}
+    NextRide -->|Ja| Home
+    NextRide -->|Nein| End([👋 App beenden])
+    
+    style Start fill:#10b981,stroke:#059669,stroke-width:3px,color:#fff
+    style Home fill:#3b82f6,stroke:#2563eb,stroke-width:2px,color:#fff
+    style Search fill:#8b5cf6,stroke:#7c3aed,stroke-width:2px,color:#fff
+    style Results fill:#06b6d4,stroke:#0891b2,stroke-width:2px,color:#fff
+    style Details fill:#6366f1,stroke:#4f46e5,stroke-width:2px,color:#fff
+    style PaymentMethod fill:#f59e0b,stroke:#d97706,stroke-width:2px,color:#fff
+    style Confirmation fill:#10b981,stroke:#059669,stroke-width:3px,color:#fff
+    style Complete fill:#10b981,stroke:#059669,stroke-width:3px,color:#fff
+    style End fill:#ef4444,stroke:#dc2626,stroke-width:2px,color:#fff
+    style SOS fill:#dc2626,stroke:#991b1b,stroke-width:3px,color:#fff
+    style DelayAlert fill:#f97316,stroke:#ea580c,stroke-width:2px,color:#fff
+    style VerifiedBadge fill:#10b981,stroke:#059669,stroke-width:2px,color:#fff
+    style Voice fill:#8b5cf6,stroke:#7c3aed,stroke-width:2px,color:#fff
+    style Package fill:#a855f7,stroke:#9333ea,stroke-width:2px,color:#fff
+            </div>
+        </div>
+
+        <div class="legend">
+            <h3>🎨 Legende: Bedeutung der Farben</h3>
+            <div class="legend-grid">
+                <div class="legend-item">
+                    <div class="legend-icon">🟢</div>
+                    <div class="legend-text">
+                        <strong>Grün</strong>
+                        <span>Start, Bestätigung, Erfolg</span>
+                    </div>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-icon">🔵</div>
+                    <div class="legend-text">
+                        <strong>Blau</strong>
+                        <span>Hauptaktionen, Navigation</span>
+                    </div>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-icon">🟣</div>
+                    <div class="legend-text">
+                        <strong>Lila</strong>
+                        <span>Suchfunktionen, Features</span>
+                    </div>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-icon">🟠</div>
+                    <div class="legend-text">
+                        <strong>Orange</strong>
+                        <span>Zahlungen, Warnungen</span>
+                    </div>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-icon">🔴</div>
+                    <div class="legend-text">
+                        <strong>Rot</strong>
+                        <span>Notfall, Abbruch</span>
+                    </div>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-icon">🟦</div>
+                    <div class="legend-text">
+                        <strong>Hellblau</strong>
+                        <span>Informationen, Details</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-box">
+            <h3>💡 Wichtige Hinweise zum Ablauf</h3>
+            <ul>
+                <li><strong>Testphase:</strong> In der aktuellen Version ist keine Registrierung notwendig. Die App springt direkt zur Hauptansicht.</li>
+                <li><strong>Voice Command:</strong> Du kannst die Suche auch per Sprachbefehl starten - einfach "Finde Fahrt nach Zürich" sagen.</li>
+                <li><strong>Filter:</strong> Nutze die Filter-Optionen für Women-Only Fahrten, kinderfreundliche Fahrten oder Event-Fahrten.</li>
+                <li><strong>Verifizierung:</strong> Achte auf das blaue Verifiziert-Badge bei Fahrern - das erhöht die Sicherheit.</li>
+                <li><strong>Zahlungssicherheit:</strong> Alle Zahlungen werden sicher verschlüsselt verarbeitet. Deine Daten sind geschützt.</li>
+                <li><strong>Live-Tracking:</strong> Während der Fahrt kannst du den Standort mit Familie/Freunden teilen.</li>
+                <li><strong>SOS-Button:</strong> Im Notfall steht dir jederzeit der SOS-Button zur Verfügung.</li>
+                <li><strong>Verspätungs-Alarm:</strong> Das System warnt dich automatisch bei Staus und schlägt alternative Routen vor.</li>
+                <li><strong>Check-In/Out:</strong> Bestätige Start und Ende der Fahrt für Transparenz und Sicherheit.</li>
+                <li><strong>Bewertungssystem:</strong> Nach jeder Fahrt kannst du den Fahrer bewerten - das hilft der Community.</li>
+                <li><strong>Trinkgeld:</strong> Optional kannst du dem Fahrer ein Trinkgeld geben, wenn du mit dem Service zufrieden warst.</li>
+                <li><strong>Paket-Service:</strong> Statt selbst mitzufahren kannst du auch Pakete versenden - 70% günstiger als die Post!</li>
+            </ul>
+        </div>
+
+        <div class="legend">
+            <h3>🔄 Alternative Nutzungsszenarien</h3>
+            <div class="legend-grid">
+                <div class="legend-item">
+                    <div class="legend-icon">🎤</div>
+                    <div class="legend-text">
+                        <strong>Sprachsteuerung</strong>
+                        <span>Nutze "Hey Siri" oder den Voice-Button für freihändige Bedienung</span>
+                    </div>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-icon">📦</div>
+                    <div class="legend-text">
+                        <strong>Paket-Transport</strong>
+                        <span>Versende Pakete statt selbst mitzufahren - günstiger und umweltfreundlich</span>
+                    </div>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-icon">🎉</div>
+                    <div class="legend-text">
+                        <strong>Event-Fahrten</strong>
+                        <span>Spezielle Fahrten zu Konzerten, Festivals oder Sport-Events</span>
+                    </div>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-icon">👩</div>
+                    <div class="legend-text">
+                        <strong>Women-Only</strong>
+                        <span>Sichere Fahrten ausschließlich für Frauen</span>
+                    </div>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-icon">👶</div>
+                    <div class="legend-text">
+                        <strong>Kinderfreundlich</strong>
+                        <span>Fahrten mit Kindersitz-Verfügbarkeit für Familien</span>
+                    </div>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-icon">🔔</div>
+                    <div class="legend-text">
+                        <strong>Alert-System</strong>
+                        <span>Keine Fahrt gefunden? Erstelle einen Alert und werde benachrichtigt</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-box" style="background: #fef3c7; border-color: #fcd34d;">
+            <h3 style="color: #92400e;">⏱️ Geschätzte Zeitdauer der Schritte</h3>
+            <ul>
+                <li><strong>Schritte 1-3 (App öffnen bis Suche):</strong> ca. 30 Sekunden</li>
+                <li><strong>Schritte 4-6 (Filtern und Auswählen):</strong> ca. 2-3 Minuten</li>
+                <li><strong>Schritte 7-9 (Buchung vorbereiten):</strong> ca. 1 Minute</li>
+                <li><strong>Schritt 10 (Zahlung):</strong> ca. 30 Sekunden - 1 Minute</li>
+                <li><strong>Schritte 11-12 (Bestätigung und Chat):</strong> ca. 2-5 Minuten</li>
+                <li><strong>Gesamtdauer von Start bis Buchungsbestätigung:</strong> ca. 5-10 Minuten</li>
+            </ul>
+        </div>
+
+        <div style="text-align: center; margin-top: 40px; padding-top: 30px; border-top: 2px solid #e5e7eb; color: #6b7280;">
+            <p style="font-size: 0.9em;">
+                <strong>JoinUs</strong> - Nachhaltige Mobilität für alle 🌱🚗<br>
+                Interdisziplinäre Projektarbeit 2026
+            </p>
+        </div>
+    </div>
+
+    <script>
+        mermaid.initialize({ 
+            startOnLoad: true,
+            theme: 'default',
+            flowchart: {
+                useMaxWidth: true,
+                htmlLabels: true,
+                curve: 'basis',
+                padding: 20
+            },
+            themeVariables: {
+                primaryColor: '#f97316',
+                primaryTextColor: '#fff',
+                primaryBorderColor: '#ea580c',
+                lineColor: '#6b7280',
+                secondaryColor: '#3b82f6',
+                tertiaryColor: '#10b981',
+                fontSize: '16px'
+            }
+        });
+    </script>
+</body>
+</html>
